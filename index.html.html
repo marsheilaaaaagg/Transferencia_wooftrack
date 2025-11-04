@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transferencia a Wooftrack</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #fafafa;
+    color: #222;
+    text-align: center;
+    padding: 20px;
+  }
+  #contenedor {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    max-width: 360px;
+    margin: auto;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  }
+  img {
+    width: 250px;
+    margin: 10px auto;
+    display: block;
+  }
+  pre {
+    text-align: left;
+    background: #f0f0f0;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 14px;
+    white-space: pre-wrap;
+    word-wrap: break-word;
+  }
+  button {
+    background: #e43;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 10px;
+  }
+  button:hover { background: #c22; }
+</style>
+</head>
+<body>
+  <div id="contenedor">
+    <h2>Transferencia a <br>Wooftrack</h2>
+    <img src="qr_transferencia_cristobal.png" alt="QR Transferencia">
+    <pre id="datos">TRANSFERENCIA
+Nombre: Cristobal Ojeda Galaz
+RUT/ID: 21.124.466-6
+Tipo de cuenta: Cuenta Corriente
+Cuenta: 0 000 93 35196 7
+Banco: Banco Santander
+Email: Wooftrackusm@gmail.com
+(Confirma monto y referencia en tu app bancaria)
+    </pre>
+    <button id="copiar">Copiar datos</button>
+  </div>
+
+  <script>
+    document.getElementById('copiar').addEventListener('click', async () => {
+      const texto = document.getElementById('datos').textContent;
+      try {
+        await navigator.clipboard.writeText(texto);
+        alert('Datos copiados al portapapeles ✅');
+      } catch (err) {
+        alert('No se pudo copiar automáticamente. Copia manualmente.');
+      }
+    });
+  </script>
+</body>
+</html>
